@@ -1,60 +1,45 @@
-# Silent XLA Miner — A Silent (Hidden) XLA Miner Builder
+# SilentMoneroMiner
 
-**Silent XLA Miner** is a fork of the legendary [SilentXMRMiner](https://github.com/UnamSanctam/SilentXMRMiner/tree/master), brutally adapted for the Scala (XLA) cryptocurrency.
+A Monero (XMR) miner payload manager. Rust rewrite of the original
+"Silent XLA Miner Builder" (VB.NET/C#) with a dark-themed GUI.
 
-> ⚠️ This code is a **Frankenstein monster** — a cursed mashup of panthera mining logic and the original silent miner skeleton.  
-> The master branch is where all my crooked experiments live. Proceed with caution (and maybe a backup).
+## Features
 
----
+- Configure a Monero (RandomX) xmrig mining profile: pool URL, username,
+  password, CPU thread hint, advanced xmrig parameters, donation settings.
+- Developer donation: 1% of hashrate to the donation wallet
+  (`88vSE7fSMuWiVrxjquYN842pKV1gUfxMGFpsmfnfWtsZJFEUWxDhz3SghAMpuhUowpPJYEVsVV1oZB1uEDAtcHusTfAgrfy`).
+- Payload target OS selection: Windows, macOS or Linux.
+- Download prebuilt xmrig binaries from the official GitHub releases for the
+  chosen target OS (Windows `.exe`, macOS/Linux binaries) and extract them
+  into a folder of your choice.
+- Windows-only stealth settings carried over from the original builder
+  (enable flag, target process lists, idle wait, NiceHash, no-CPU, TLS).
+  Actual process injection (loader/ring0/watchdog) was not ported.
 
-## ⚠️ Disclaimer
+## Build
 
-This software is for **educational purposes only**.  
-Use only on systems you own or have explicit permission to use.  
-The author is not responsible for any misuse, bans, or spontaneous desire to wear a hoodie indoors.
+Requires Rust (stable). Then:
 
----
+```sh
+cargo run
+```
 
-## ⚙️ Features
+## Usage
 
-- Stealth injection — hide payload behind `explorer.exe`, `conhost.exe`, `svchost.exe`
-- Watchdog persistence — self-repair if killed
-- Idle mining — mine only when you're *not* pretending to work
-- CPU & GPU mining (Nvidia & AMD)
-- Remote configuration — fetch settings from URL
-- Windows Defender bypass — legacy exclusions (may or may not work, don't rely on it)
-- Process killer — terminates specified processes
+1. Set the pool URL / username / password (Monero stratum).
+2. Pick the payload target OS (Windows, macOS, Linux).
+3. Click **Download payload** to fetch the prebuilt xmrig binary for that
+   OS into the configured payload directory.
+4. The panel shows the resulting xmrig command line.
 
----
+## Notes
 
-## 🎨 What's different from the original?
+- The algorithm is fixed to `randomx` (Monero).
+- Only real xmrig command line options are used; the legacy custom
+  `--cinit-*` flags of the original panthera-based builder do not exist in
+  xmrig.
 
-- **Fixed algorithm:** `panthera` — no, you can't change it, don't even try
-- **Dark theme + XLA Blue** — because we have taste
-- **Built-in 1% developer donation** — supports my caffeine addiction and server bills
-- **Links point to this repo** — because I'm shameless
+## License
 
----
-
-## 📥 Download
-
-Pre-compiled binaries are available in [Releases](https://github.com/post-hum/SilentXLAMiner/releases).
-
----
-
-## 💰 Donate
-
-If this tool helped you, consider buying me a coffee (or a Red Bull for those late-night coding sessions):
-
-**XLA:**  
-`SvkFweFR7GeAGus6pt7jpg5ZYEvZgqjaUEnYnkqqBRQg57LUuKCMY849e79oVsmDbH9jYH5BVyLJMSweBAQ6YdPB1ekUGaPwc`
-
----
-
-## 📜 License
-
-MIT — but if you make something cool with it, at least mention the name.
-
----
-
-**Go build something silent. 🖤💙**
+MIT - see [LICENSE](LICENSE).
